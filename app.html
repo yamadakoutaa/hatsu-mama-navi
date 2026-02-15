@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>診断する | はつママナビ - 廿日市市の妊娠・出産サポートナビ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">&#x1F476;</span>
+        はつママナビ
+      </a>
+      <nav class="header-nav">
+        <a href="index.html">トップに戻る</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Form Section -->
+  <section class="app-hero" id="formHero">
+    <h1>あなたの情報を教えてください</h1>
+    <p>4つの質問に答えるだけ。約1分で完了します。</p>
+  </section>
+
+  <section class="form-section" id="formSection">
+    <div class="form-container">
+
+      <!-- Progress -->
+      <div class="form-progress" id="formProgress">
+        <div class="progress-step active" data-step="1">
+          <div class="progress-dot">1</div>
+        </div>
+        <div class="progress-line" data-line="1"></div>
+        <div class="progress-step" data-step="2">
+          <div class="progress-dot">2</div>
+        </div>
+        <div class="progress-line" data-line="2"></div>
+        <div class="progress-step" data-step="3">
+          <div class="progress-dot">3</div>
+        </div>
+        <div class="progress-line" data-line="3"></div>
+        <div class="progress-step" data-step="4">
+          <div class="progress-dot">4</div>
+        </div>
+      </div>
+
+      <!-- Step 1: 出産予定日 -->
+      <div class="form-step active" data-step="1">
+        <div class="form-group">
+          <label>
+            出産予定日
+            <span class="required">必須</span>
+          </label>
+          <input type="date" id="dueDate" required>
+          <p class="form-hint">母子手帳に記載されている出産予定日を入力してください</p>
+        </div>
+
+        <div class="form-group">
+          <label>
+            現在の妊娠状況
+            <span class="required">必須</span>
+          </label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="pregnancyStatus" id="status-before" value="before" checked>
+              <label for="status-before">妊娠中</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="pregnancyStatus" id="status-after" value="after">
+              <label for="status-after">出産済み</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="nextStep(2)">次へ &#x2192;</button>
+        </div>
+      </div>
+
+      <!-- Step 2: 世帯情報 -->
+      <div class="form-step" data-step="2">
+        <div class="form-group">
+          <label>
+            出産する方の働き方
+            <span class="required">必須</span>
+          </label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="mamaWork" id="mama-employed" value="employed" checked>
+              <label for="mama-employed">会社員・公務員</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="mamaWork" id="mama-parttime" value="parttime">
+              <label for="mama-parttime">パート・アルバイト</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="mamaWork" id="mama-selfemployed" value="selfemployed">
+              <label for="mama-selfemployed">自営業</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="mamaWork" id="mama-homemaker" value="homemaker">
+              <label for="mama-homemaker">専業主婦・主夫</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            パートナーの働き方
+            <span class="required">必須</span>
+          </label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="papaWork" id="papa-employed" value="employed" checked>
+              <label for="papa-employed">会社員・公務員</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="papaWork" id="papa-parttime" value="parttime">
+              <label for="papa-parttime">パート・アルバイト</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="papaWork" id="papa-selfemployed" value="selfemployed">
+              <label for="papa-selfemployed">自営業</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="papaWork" id="papa-homemaker" value="homemaker">
+              <label for="papa-homemaker">専業主婦・主夫</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="prevStep(1)">&#x2190; 戻る</button>
+          <button class="btn btn-primary" onclick="nextStep(3)">次へ &#x2192;</button>
+        </div>
+      </div>
+
+      <!-- Step 3: 健康保険 -->
+      <div class="form-step" data-step="3">
+        <div class="form-group">
+          <label>
+            加入している健康保険
+            <span class="required">必須</span>
+          </label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="insurance" id="ins-shakai" value="shakai" checked>
+              <label for="ins-shakai">社会保険（会社の健保）</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="insurance" id="ins-kokuho" value="kokuho">
+              <label for="ins-kokuho">国民健康保険</label>
+            </div>
+          </div>
+          <p class="form-hint">ママが加入している健康保険を選んでください</p>
+        </div>
+
+        <div class="form-group">
+          <label>
+            出産する予定の場所
+          </label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="birthPlace" id="birth-local" value="local" checked>
+              <label for="birth-local">廿日市市内・広島県内</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="birthPlace" id="birth-satogaeri" value="satogaeri">
+              <label for="birth-satogaeri">里帰り出産（県外）</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="prevStep(2)">&#x2190; 戻る</button>
+          <button class="btn btn-primary" onclick="nextStep(4)">次へ &#x2192;</button>
+        </div>
+      </div>
+
+      <!-- Step 4: 追加情報 -->
+      <div class="form-step" data-step="4">
+        <div class="form-group">
+          <label>
+            第何子ですか？
+            <span class="required">必須</span>
+          </label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="childNum" id="child-1" value="1" checked>
+              <label for="child-1">第1子</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="childNum" id="child-2" value="2">
+              <label for="child-2">第2子</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="childNum" id="child-3" value="3">
+              <label for="child-3">第3子以降</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            世帯のおおよその年収
+          </label>
+          <select id="income">
+            <option value="under400">400万円未満</option>
+            <option value="400to600" selected>400万〜600万円</option>
+            <option value="600to800">600万〜800万円</option>
+            <option value="over800">800万円以上</option>
+          </select>
+          <p class="form-hint">一部の制度に所得制限がありますが、2024年の児童手当改正で多くの制限が撤廃されました</p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="prevStep(3)">&#x2190; 戻る</button>
+          <button class="btn btn-primary btn-lg" onclick="showResults()" style="flex:2;">診断結果を見る &#x1F389;</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Results Section (hidden initially) -->
+  <section class="results-section" id="resultsSection" style="display:none;">
+    <div class="results-container">
+
+      <!-- Summary -->
+      <div class="results-summary" id="resultsSummary">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Support Cards -->
+      <div class="support-cards" id="supportCards">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-summary" id="progressSummary">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-section" id="timelineSection">
+        <div class="timeline-header">
+          <div class="icon" style="background:#FFE8EE;">&#x1F4C5;</div>
+          <h3>やることタイムライン</h3>
+        </div>
+
+        <!-- Status Filters -->
+        <div class="status-filters" id="statusFilters">
+          <button class="status-filter active" data-status="all" onclick="filterByStatus('all')">すべて</button>
+          <button class="status-filter" data-status="todo" onclick="filterByStatus('todo')">未完了</button>
+          <button class="status-filter" data-status="done" onclick="filterByStatus('done')">完了済み</button>
+        </div>
+
+        <!-- Assignee Filters -->
+        <div class="assignee-filters" id="assigneeFilters">
+          <span class="assignee-filter-label">担当で絞る：</span>
+          <button class="assignee-filter active" data-assignee="all" onclick="filterByAssignee('all')">全員</button>
+          <button class="assignee-filter" data-assignee="mama" onclick="filterByAssignee('mama')">&#x1F469; ママ</button>
+          <button class="assignee-filter" data-assignee="papa" onclick="filterByAssignee('papa')">&#x1F468; パパ</button>
+          <button class="assignee-filter" data-assignee="both" onclick="filterByAssignee('both')">&#x1F46B; ふたりで</button>
+          <button class="assignee-filter" data-assignee="unassigned" onclick="filterByAssignee('unassigned')">未割当</button>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-tabs" id="filterTabs">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="timeline-list" id="timelineList">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-box">
+        <h3>&#x1F4DE; 廿日市市の相談窓口</h3>
+        <p>
+          手続きや制度について不明な点は、<br>
+          お気軽にお問い合わせください。
+        </p>
+        <div class="phone">0829-20-0001（代表）</div>
+        <p>
+          子育て応援室（保健係）：0829-30-9188<br>
+          こども課（児童係）：0829-30-9153<br>
+          受付：月〜金 8:30〜17:00
+        </p>
+      </div>
+
+      <!-- Sync Section -->
+      <div class="sync-section" id="syncSection">
+        <div class="sync-icon">&#x1F517;</div>
+        <h3>パートナーと同期する</h3>
+        <p>担当の割り振りやチェック状態をパートナーのスマホと共有できます。</p>
+        <div class="sync-buttons">
+          <button class="btn sync-btn" onclick="shareSyncCode()">&#x1F4E4; 同期コードを送る</button>
+          <button class="btn sync-btn-import" onclick="showImportModal()">&#x1F4E5; パートナーのコードを読み込む</button>
+        </div>
+        <p class="sync-help">同期コードをLINEやメールで送り合うことで、お互いの端末でデータを共有できます。</p>
+      </div>
+
+      <!-- Restart -->
+      <div style="text-align:center; margin-top:40px;">
+        <button class="btn btn-outline" onclick="restart()">もう一度入力する</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Chat FAB -->
+  <button class="chat-fab hidden" id="chatFab" onclick="toggleChat()">&#x1F4AC;</button>
+
+  <!-- Chat Panel -->
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-avatar">&#x1F916;</div>
+        <div>
+          <h4>はつママAI</h4>
+          <p>妊娠・出産のギモンに答えます</p>
+        </div>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg assistant">
+        こんにちは！廿日市市の妊娠・出産について、何でも聞いてください。タイムラインの項目について詳しく知りたい場合は、各カードの「AIに質問」ボタンからも相談できます。
+      </div>
+    </div>
+    <div class="chat-typing" id="chatTyping">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="chat-input-area">
+      <textarea class="chat-input" id="chatInput" placeholder="質問を入力..." rows="1" onkeydown="handleChatKey(event)"></textarea>
+      <button class="chat-send" id="chatSend" onclick="sendChat()">&#x27A4;</button>
+    </div>
+  </div>
+
+  <!-- Sync Confirm Modal -->
+  <div class="modal-overlay" id="syncModal">
+    <div class="modal-content">
+      <h3>&#x1F517; パートナーからの共有データ</h3>
+      <div id="syncSummary"></div>
+      <p style="font-size:0.8rem; color:#666; margin-top:12px;">
+        反映すると、現在のデータは上書きされます。
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="cancelSync()">キャンセル</button>
+        <button class="btn sync-btn" onclick="applySyncData()">データを反映する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div class="modal-overlay" id="importModal">
+    <div class="modal-content">
+      <h3>&#x1F4E5; 同期コードを読み込む</h3>
+      <p>パートナーから受け取った同期コードを貼り付けてください。</p>
+      <textarea class="import-code-input" id="importCodeInput" placeholder="同期コードをここに貼り付け..." rows="4"></textarea>
+      <p class="import-error" id="importError" style="display:none;"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeImportModal()">キャンセル</button>
+        <button class="btn sync-btn" onclick="importSyncCode()">読み込む</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- API Key Modal -->
+  <div class="modal-overlay" id="apiKeyModal">
+    <div class="modal-content">
+      <h3>&#x1F511; APIキーの設定</h3>
+      <p>
+        AIチャット機能を使うには、Anthropic（Claude）のAPIキーが必要です。
+        APIキーはブラウザのローカルストレージに保存され、外部に送信されることはありません。
+      </p>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-xxxxx...">
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeApiKeyModal()">キャンセル</button>
+        <button class="btn btn-chat" onclick="saveApiKey()">保存して使う</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-logo">
+      &#x1F476; はつママナビ
+    </div>
+    <p class="footer-note">
+      本サービスは廿日市市の公式サービスではありません。<br>
+      掲載情報は2025年度の制度に基づいていますが、最新の正確な情報は<br>
+      廿日市市役所（0829-20-0001）または各窓口にお問い合わせください。
+    </p>
+    <p class="footer-copy">&copy; 2025 はつママナビ All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
